@@ -1,5 +1,7 @@
 # 🤖 LangChain RAG Demo
 
+![RAG Architecture](rag_diagram.png)
+
 A simple **Retrieval-Augmented Generation** implementation using LangChain, FAISS, and OpenAI.
 
 ## 🚀 Quick Start
@@ -130,4 +132,4 @@ MIT License - see [LICENSE](LICENSE) file
 
 ---
 
-**Built with LangChain, FAISS, and OpenAI**
+**Built with ❤️ by Abhinav**
