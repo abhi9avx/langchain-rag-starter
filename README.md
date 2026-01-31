@@ -1,6 +1,8 @@
 # 🤖 LangChain RAG Demo
 
-<img src="rag_diagram.png" alt="RAG Architecture" width="100%">
+<div align="center">
+  <img src="rag_diagram.png" alt="RAG Architecture" width="100%">
+</div>
 
 A simple **Retrieval-Augmented Generation** implementation using LangChain, FAISS, and OpenAI.
 
@@ -34,15 +36,15 @@ python rag_demo.py
 ```mermaid
 graph TD
     subgraph Injection_Phase
-    Docs[Raw Documents] -->|1. Embed| EmbedModel[OpenAI Embeddings]
+    Docs[Raw Documents] -->|1. Embed| EmbedModel["OpenAI Embeddings"]
     EmbedModel -->|2. Vectorize| Vectors[Vector Representations]
-    Vectors -->|3. Index| VectorDB[(FAISS Vector Store)]
+    Vectors -->|3. Index| VectorDB[("FAISS Vector Store")]
     end
     
     subgraph Query_Phase
     User([User Query]) -->|4. Search| VectorDB
     VectorDB -->|5. Retrieve Context| Chain[RetrievalQA Chain]
-    Chain -->|6. Prompt (Context + Query)| LLM[ChatOpenAI (GPT)]
+    Chain -->|"6. Prompt (Context + Query)"| LLM["ChatOpenAI (GPT)"]
     LLM -->|7. Generate| Answer([Final Answer])
     end
     
