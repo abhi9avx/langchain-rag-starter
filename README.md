@@ -1,6 +1,6 @@
 # 🤖 LangChain RAG Demo
 
-![RAG Architecture](rag_diagram.png)
+<img src="rag_diagram.png" alt="RAG Architecture" width="100%">
 
 A simple **Retrieval-Augmented Generation** implementation using LangChain, FAISS, and OpenAI.
 
@@ -27,37 +27,59 @@ python rag_demo.py
 
 ## 🏗️ Architecture
 
-### High-Level Design
+### High-Level Design (HLD)
 
+### High-Level Design (HLD)
+
+```mermaid
+graph TD
+    subgraph Injection_Phase
+    Docs[Raw Documents] -->|1. Embed| EmbedModel[OpenAI Embeddings]
+    EmbedModel -->|2. Vectorize| Vectors[Vector Representations]
+    Vectors -->|3. Index| VectorDB[(FAISS Vector Store)]
+    end
+    
+    subgraph Query_Phase
+    User([User Query]) -->|4. Search| VectorDB
+    VectorDB -->|5. Retrieve Context| Chain[RetrievalQA Chain]
+    Chain -->|6. Prompt (Context + Query)| LLM[ChatOpenAI (GPT)]
+    LLM -->|7. Generate| Answer([Final Answer])
+    end
+    
+    style VectorDB fill:#2496ED,stroke:#333,stroke-width:2px,color:white
+    style LLM fill:#8E75B2,stroke:#333,stroke-width:2px,color:white
+    style EmbedModel fill:#ff9900,stroke:#333,stroke-width:2px,color:white
 ```
-Documents → Embeddings → FAISS Vector Store
-                              ↓
-User Query → Similarity Search → Retrieve Context → GPT → Answer
-```
 
-### Components
+### Low-Level Design (LLD)
 
-| Layer | Technology | Purpose |
-|-------|-----------|---------|
-| Embeddings | OpenAI text-embedding-ada-002 | Convert text to vectors |
-| Vector DB | FAISS | Fast similarity search |
-| LLM | GPT-3.5-turbo | Generate answers |
-| Framework | LangChain | Orchestrate RAG pipeline |
+### Low-Level Design (LLD)
 
-### How It Works
+```mermaid
+classDiagram
+    direction TB
+    
+    class RAG_Demo_Script {
+        +list documents()
+        +main()
+    }
 
-```
-┌─────────────────────────────────────────────────┐
-│                 RAG PIPELINE                    │
-├─────────────────────────────────────────────────┤
-│                                                 │
-│  1. Documents → Embeddings (1536-dim vectors)   │
-│  2. Store in FAISS index                        │
-│  3. Query → Embed → Search similar docs         │
-│  4. Retrieved context + Query → GPT             │
-│  5. GPT generates contextual answer             │
-│                                                 │
-└─────────────────────────────────────────────────┘
+    class LangChain_Components {
+        +OpenAIEmbeddings
+        +FAISS
+        +ChatOpenAI
+        +RetrievalQA
+    }
+
+    class External_Services {
+        +OpenAI API (Embeddings)
+        +OpenAI API (Chat Completion)
+    }
+
+    RAG_Demo_Script --> LangChain_Components : Imports & Initializes
+    LangChain_Components --> External_Services : Makes API Calls
+    
+    note for RAG_Demo_Script "1. Defines static documents<br/>2. Creates Vector Store from texts<br/>3. Configures ChatOpenAI<br/>4. Runs RetrievalQA chain"
 ```
 
 ## 📊 Example Output
