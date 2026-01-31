@@ -4,7 +4,7 @@
   <img src="rag_diagram.png" alt="RAG Architecture" width="100%">
 </div>
 
-A simple **Retrieval-Augmented Generation** implementation using LangChain, FAISS, and OpenAI.
+This project demonstrates a **Retrieval-Augmented Generation (RAG)** system built with **Python**, utilizing **LangChain** for orchestration, **FAISS** for vector storage, and **OpenAI** for embeddings and generation.
 
 ## 🚀 Quick Start
 
@@ -31,8 +31,6 @@ python rag_demo.py
 
 ### High-Level Design (HLD)
 
-### High-Level Design (HLD)
-
 ```mermaid
 graph TD
     subgraph Injection_Phase
@@ -52,8 +50,6 @@ graph TD
     style LLM fill:#8E75B2,stroke:#333,stroke-width:2px,color:white
     style EmbedModel fill:#ff9900,stroke:#333,stroke-width:2px,color:white
 ```
-
-### Low-Level Design (LLD)
 
 ### Low-Level Design (LLD)
 
